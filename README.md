@@ -119,7 +119,7 @@ The CLI talks to the running pool over a local Unix socket (owner-only `0600` pe
 ```jsonc
 {
   "status": "ok", // ok | degraded (locked) | starting
-  "version": "3.1.0",
+  "version": "3.1.2",
   "uptime": 12345,
   "address": "U1234...",
   "payouts": "unlocked", // unlocked | locked
@@ -130,6 +130,8 @@ The CLI talks to the running pool over a local Unix socket (owner-only `0600` pe
 ```
 
 The endpoint always responds with HTTP `200` while the web server is up; a locked pool is intentional, not down, so it is reported as `"status": "degraded"` / `"payouts": "locked"` rather than a `5xx`. Alert on `.status != "ok"` or `.payouts == "locked"`.
+
+During startup, the pool keeps reporting `"status": "starting"` while it waits for a ready node and retries transient delegate lookup failures. A node response that confirms the configured account is not a delegate is treated as a fatal configuration error.
 
 ## Migrations
 

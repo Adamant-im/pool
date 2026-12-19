@@ -3,8 +3,8 @@ import secret from './secret.js';
 import store from './store.js';
 
 /**
- * Whether the ADAMANT node connection has completed its startup health check.
- * Flipped to true by app.js once `adamantApiClient.onReady` fires.
+ * Whether the ADAMANT node is ready and the configured delegate has loaded.
+ * Flipped to true by app.js after the startup delegate lookup succeeds.
  */
 let nodeReady = false;
 

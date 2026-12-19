@@ -12,6 +12,7 @@ import server from './api/index.js';
 import { setNodeReady } from './modules/health.js';
 import { startControlServer } from './api/control.js';
 import store from './modules/store.js';
+import { waitForDelegate } from './modules/delegate_startup.js';
 
 log.start();
 
@@ -61,11 +62,10 @@ const unlockSettled = new Promise((resolve) => {
 
 // Wait for first API health check
 adamantApiClient.onReady(async () => {
-  setNodeReady(true);
-
   await unlockSettled;
 
   await initDelegate();
+  setNodeReady(true);
 
   await blocksChecker();
   setInterval(async () => {
@@ -129,11 +129,24 @@ async function maybeUnlockInteractively() {
  * @returns {Promise<void>}
  */
 async function initDelegate() {
-  // updateDelegate() sets config.logName/poolName once the account is confirmed to be a delegate.
-  const pool = await store.updateDelegate();
+  const lookupResult = await waitForDelegate(
+      () => store.updateDelegate(),
+      {
+        onRetry: (errorMessage, retryDelay) => {
+          const retrySeconds = Math.ceil(retryDelay / 1000);
 
-  if (!pool) {
-    log.error(`Failed to get delegate for ${config.address}. Cannot start Pool.`);
+          log.warn(
+              `Delegate lookup for ${config.address} failed: ${errorMessage} ` +
+              `Retrying in ${retrySeconds}s.`,
+          );
+        },
+      },
+  );
+
+  if (lookupResult.status === 'not-found') {
+    log.error(
+        `ADAMANT node confirmed that ${config.address} is not a delegate. Cannot start Pool.`,
+    );
     process.exit(EXIT_CODE_ERROR);
   }
 
