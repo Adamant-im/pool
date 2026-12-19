@@ -22,6 +22,6 @@
   },
   "dependencies": {
     "lowdb": "^7.0.1",
-    "mongodb": "^7.4.0"
+    "mongodb": "^7.10.0"
   }
 }

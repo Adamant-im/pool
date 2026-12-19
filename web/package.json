@@ -1,6 +1,6 @@
 {
   "name": "adamant-pool-web",
-  "version": "3.1.0",
+  "version": "3.1.2",
   "private": true,
   "description": "Voter dashboard for ADAMANT Forging Pool status, rewards, and payouts",
   "type": "module",
@@ -17,20 +17,20 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@eslint/json": "^2.0.0",
-    "@eslint/markdown": "^8.0.2",
-    "@smui/button": "^9.0.1",
-    "@smui/common": "^9.0.1",
-    "@smui/data-table": "^9.0.1",
-    "@smui/icon-button": "^9.0.1",
-    "@smui/select": "^9.0.1",
-    "@sveltejs/vite-plugin-svelte": "^7.1.2",
-    "eslint": "^10.6.0",
-    "globals": "^17.7.0",
-    "svelte": "^5.56.4",
-    "vite": "^8.1.0"
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^8.0.3",
+    "@smui/button": "^9.0.6",
+    "@smui/common": "^9.0.6",
+    "@smui/data-table": "^9.0.6",
+    "@smui/icon-button": "^9.0.6",
+    "@smui/select": "^9.0.6",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.2"
   },
   "dependencies": {
-    "svelte-material-ui": "^9.0.1"
+    "svelte-material-ui": "^9.0.6"
   }
 }

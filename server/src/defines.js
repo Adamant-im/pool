@@ -1,5 +1,7 @@
 export const UPDATE_BLOCKS_INTERVAL = 60 * 1000; // get new blocks every minute
 export const UPDATE_DELEGATE_INTERVAL = 3 * 60 * 1000; // update delegate info; balance and voters every 3 minutes
+export const DELEGATE_STARTUP_RETRY_DELAY = 1000;
+export const DELEGATE_STARTUP_MAX_RETRY_DELAY = 60 * 1000;
 // If the pool is updating voters, postpone reward distribution for 10 seconds.
 export const RETRY_WHEN_UPDATING_VOTERS_TIMEOUT = 10 * 1000;
 // If some payouts fail, retry in 10 minutes multiplied by the retry number.

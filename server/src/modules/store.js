@@ -1,6 +1,7 @@
 import * as process from 'node:process';
 import { SAT, UPDATE_DELEGATE_INTERVAL } from '../defines.js';
 import { adamantApiClient, config, log, utils } from '../helpers/index.js';
+import { buildDelegateLookupResult } from './delegate_startup.js';
 import mongo from '../repository/mongodb/index.js';
 import payoutCron from '../cron/payout.cron.js';
 
@@ -308,14 +309,18 @@ const store = {
 
   /**
    * Refreshes delegate rank, productivity, and total vote weight.
-   * @returns {Promise<object|undefined>} Updated delegate state, or undefined when the lookup fails
+   * @returns {Promise<import('./delegate_startup.js').DelegateLookupResult>} Classified lookup result
    */
   async updateDelegate() {
     const getDelegateResponse = await adamantApiClient.getDelegate({
       publicKey: config.publicKey,
     });
 
-    if (getDelegateResponse.success) {
+    if (
+      getDelegateResponse.success &&
+      typeof getDelegateResponse.delegate === 'object' &&
+      getDelegateResponse.delegate !== null
+    ) {
       const apiDelegate = getDelegateResponse.delegate;
 
       this.delegate = {
@@ -339,9 +344,13 @@ const store = {
           `votesWeight ${votesWeightInADM} ADM.`,
       );
 
-      return this.delegate;
+      return buildDelegateLookupResult(getDelegateResponse, this.delegate);
     } else {
-      log.warn(`Failed to get delegate for ${config.address}. ${getDelegateResponse.errorMessage}.`);
+      const result = buildDelegateLookupResult(getDelegateResponse);
+
+      log.warn(`Failed to get delegate for ${config.address}. ${result.errorMessage}.`);
+
+      return result;
     }
   },
 };
